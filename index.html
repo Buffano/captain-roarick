@@ -15,11 +15,11 @@
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{margin:0;background:#2a1420;color:var(--ink);font:500 18px/1.4 Alegreya,Georgia,serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
-canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+canvas#c{position:fixed;left:0;top:0;width:100%;height:calc(100% + var(--gap,0px));display:block}
 button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px;touch-action:manipulation}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 [hidden]{display:none!important}
-.hud{position:fixed;left:calc(14px + env(safe-area-inset-left));right:calc(14px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none}
+.hud{position:fixed;left:calc(14px + env(safe-area-inset-left));right:calc(14px + env(safe-area-inset-right));top:calc(12px + min(var(--gap,0px),10px) + env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none}
 .quest{background:var(--panel);padding:8px 14px 9px;border-radius:4px;max-width:270px}
 .quest p{margin:0 0 4px;font-size:16px;line-height:1.25}
 #slots{display:flex;gap:6px}
@@ -29,24 +29,24 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .tools button{background:var(--panel);border-radius:4px;padding:0 14px;font-size:16px}
 #prompt{position:fixed;left:0;top:0;pointer-events:none;background:var(--panel);border-radius:4px;padding:3px 11px 4px;font-size:16px;white-space:nowrap}
 #prompt b{color:var(--gold)}
-#box{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));width:min(700px,calc(100% - 28px));background:var(--panel);border-radius:5px;padding:24px 22px 16px;min-height:118px;box-shadow:0 0 0 2px #8a5a34,0 0 0 5px rgba(35,16,24,.9);cursor:pointer}
+#box{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px - var(--gap,0px) + env(safe-area-inset-bottom));width:min(700px,calc(100% - 28px));background:var(--panel);border-radius:5px;padding:24px 22px 16px;min-height:118px;box-shadow:0 0 0 2px #8a5a34,0 0 0 5px rgba(35,16,24,.9);cursor:pointer}
 #who{position:absolute;left:16px;top:-17px;background:#9c2b26;padding:2px 14px 4px;border-radius:3px;font:700 18px/1.4 Almendra,Georgia,serif}
 #say{margin:0;font-size:20px;line-height:1.36}
 #more{position:absolute;right:16px;bottom:8px;color:var(--gold);font-size:16px}
 #opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 #opts button{background:#5a2430;border-radius:4px;padding:8px 14px;font-size:17px;text-align:start}
 #opts button:hover{background:#7a2f38}
-#title,#end{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:calc(24px + env(safe-area-inset-top)) max(28px,6vw) calc(max(34px,8vh) + env(safe-area-inset-bottom));background:linear-gradient(transparent 25%,rgba(38,12,22,.88))}
+#title,#end{position:fixed;inset:0 0 calc(0px - var(--gap,0px));display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:calc(24px + env(safe-area-inset-top)) max(28px,6vw) calc(max(34px,8vh) + env(safe-area-inset-bottom));background:linear-gradient(transparent 25%,rgba(38,12,22,.88))}
 h1,h2{font:700 clamp(42px,8vw,76px)/1 Almendra,Georgia,serif;margin:0 0 12px;text-shadow:0 3px 0 rgba(50,14,20,.6);text-wrap:balance}
 #title p,#end p{margin:0 0 20px;max-width:44ch;font-size:19px}
 .go{background:#c23a2e;padding:10px 30px 12px;border-radius:4px;font-size:21px;font-weight:700;box-shadow:0 4px 0 #6f1c1c}
 .go:hover{background:#d5483a}.go:active{transform:translateY(3px);box-shadow:0 1px 0 #6f1c1c}
-#stick{position:fixed;left:calc(22px + env(safe-area-inset-left));bottom:calc(26px + env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;background:rgba(251,238,211,.13);box-shadow:inset 0 0 0 2px rgba(251,238,211,.35);touch-action:none}
+#stick{position:fixed;left:calc(22px + env(safe-area-inset-left));bottom:calc(26px - var(--gap,0px) + env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;background:rgba(251,238,211,.13);box-shadow:inset 0 0 0 2px rgba(251,238,211,.35);touch-action:none}
 #knob{position:absolute;left:38px;top:38px;width:56px;height:56px;border-radius:50%;background:rgba(251,238,211,.6)}
-#act{position:fixed;right:calc(26px + env(safe-area-inset-right));bottom:calc(48px + env(safe-area-inset-bottom));width:86px;height:86px;border-radius:50%;background:rgba(194,58,46,.88);font-weight:700;font-size:18px;opacity:.45}
+#act{position:fixed;right:calc(26px + env(safe-area-inset-right));bottom:calc(48px - var(--gap,0px) + env(safe-area-inset-bottom));width:86px;height:86px;border-radius:50%;background:rgba(194,58,46,.88);font-weight:700;font-size:18px;opacity:.45}
 #act.on{opacity:1}
 #place{position:fixed;left:0;right:0;top:24%;text-align:center;font:700 clamp(38px,7vw,64px)/1.1 Almendra,Georgia,serif;text-shadow:0 3px 0 rgba(50,14,20,.7),0 0 24px rgba(50,14,20,.5);opacity:0;pointer-events:none}#place.show{animation:place 4s ease both}@keyframes place{0%{opacity:0;transform:translateY(10px)}18%,70%{opacity:1;transform:none}100%{opacity:0}}
-#menu{position:fixed;z-index:5;inset:0;display:grid;place-items:center;padding:calc(12px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom));background:rgba(22,8,16,.62)}
+#menu{position:fixed;z-index:5;inset:0 0 calc(0px - var(--gap,0px));display:grid;place-items:center;padding:calc(12px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom));background:rgba(22,8,16,.62)}
 .sheet{width:min(430px,100%);max-height:100%;overflow-y:auto;touch-action:pan-y;background:#2c1420;border-radius:5px;padding:20px 22px 16px;box-shadow:0 0 0 2px #8a5a34,0 0 0 5px rgba(35,16,24,.9)}
 .sheet h2{font-size:36px;margin:0 0 14px}
 #pages{display:grid;gap:8px}#pages button,#tools button,#tb button{background:#5a2430;border-radius:4px;padding:8px 16px;font-size:18px;text-align:start}#pages button.go{background:#c23a2e;font-size:20px}
@@ -56,8 +56,8 @@ h1,h2{font:700 clamp(42px,8vw,76px)/1 Almendra,Georgia,serif;margin:0 0 12px;tex
 #tb{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}#title #last{margin:10px 0 0;font-size:16px;color:#e2c8a8}#last:empty,#tb:empty{display:none}
 #bars{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;font-size:15px;min-width:200px}#bars i{height:12px;background:#4a2a34;border-radius:3px;overflow:hidden}#bars b{display:block;height:100%;width:0;background:#58b8d8;transition:width .3s}
 #shout{position:fixed;left:0;top:0;max-width:min(300px,70vw);background:#f6ead0;color:#2c1420;border-radius:4px;padding:4px 12px 6px;font-size:17px;line-height:1.25;font-weight:700;pointer-events:none}
-#lens{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 44%,transparent min(37vh,46vw),#8a5a34 calc(min(37vh,46vw) + 1px),#c89040 calc(min(37vh,46vw) + 7px),#160910 calc(min(37vh,46vw) + 13px))}
-#fade{position:fixed;inset:0;background:#160910;opacity:0;pointer-events:none;transition:opacity .35s}
+#lens{position:fixed;inset:0 0 calc(0px - var(--gap,0px));pointer-events:none;background:radial-gradient(circle at 50% 44%,transparent min(37vh,46vw),#8a5a34 calc(min(37vh,46vw) + 1px),#c89040 calc(min(37vh,46vw) + 7px),#160910 calc(min(37vh,46vw) + 13px))}
+#fade{position:fixed;inset:0 0 calc(0px - var(--gap,0px));background:#160910;opacity:0;pointer-events:none;transition:opacity .35s}
 @media(max-width:560px){.quest{max-width:none;flex:1}.tools{flex-direction:column}.tools button{white-space:nowrap;padding:0 12px}}
 .tools button{white-space:nowrap;flex:none}
 </style></head><body>
@@ -243,17 +243,19 @@ const SEE={h:{value:new T.Vector3()},k:{value:0},r:{value:new T.Vector2(1,1)}};
 function seeThrough(m){m=m.clone();m.onBeforeCompile=s=>{s.uniforms.sh=SEE.h;s.uniforms.sk=SEE.k;s.uniforms.sr=SEE.r;s.fragmentShader='uniform vec3 sh;uniform float sk;uniform vec2 sr;\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
 vec2 sq=gl_FragCoord.xy/sr.y,sg=mod(floor(gl_FragCoord.xy/max(1.,sr.y/360.)),4.);float sd=length((sq-sh.xy)*vec2(1.,.62));float st=fract((sg.x*5.+sg.y*7.)/16.+.03);
 if(vViewPosition.z<sh.z-1.&&sk*(1.-smoothstep(.2,.28,sd))>st)discard;`)};return m}
+// two faces in one plane flicker as the camera moves, so every piece is a different hair (under 4 mm) larger or further forward
+let hairN=0;const hair=()=>(hairN=(hairN+.618034)%1)*.004;
 class Kit{
   constructor(see){this.see=see;this.b={};this.g=new T.Group()}
   put(m,geo,x=0,y=0,z=0,rx=0,ry=0,rz=0){const o=new T.Matrix4().makeRotationFromEuler(new T.Euler(rx,ry,rz,'YXZ'));o.setPosition(x,y,z);const g=geo.index?geo.toNonIndexed():geo;g.applyMatrix4(o);if(this.m)g.applyMatrix4(this.m);(this.b[m]??=[]).push(g);return this}
-  box(m,w,h,d,x,y,z,o={}){const g=new T.BoxGeometry(w,h,d),u=g.attributes.uv,s=MAT[m].userData.s,D=[[d,h],[d,h],[w,d],[w,d],[w,h],[w,h]],ox=o.fit?0:Math.floor(hash(x*9,z*9,y*9)*16)/16;
+  box(m,w,h,d,x,y,z,o={}){const e=hair()*2,g=new T.BoxGeometry(w+e,h+e,d+e),u=g.attributes.uv,s=MAT[m].userData.s,D=[[d,h],[d,h],[w,d],[w,d],[w,h],[w,h]],ox=o.fit?0:Math.floor(hash(x*9,z*9,y*9)*16)/16;
     if(!o.fit)for(let i=0;i<24;i++){const f=i>>2;let a=u.getX(i)*D[f][0],b=u.getY(i)*D[f][1];if(o.r)[a,b]=[b,a];u.setXY(i,a/s[0]+ox,b/s[1]+ox)}
     return this.put(m,g,x,y,z,o.rx,o.ry,o.rz)}
   cyl(m,r1,r2,h,x,y,z,o={}){const n=o.n||12,g=new T.CylinderGeometry(r1,r2,h,n,1,!!o.open),u=g.attributes.uv,s=MAT[m].userData.s;const reps=o.fit?1:Math.max(1,Math.round(TAU*Math.max(r1,r2)/s[0])),v=o.fit?1:h/s[1];
     for(let i=0;i<u.count;i++)u.setXY(i,u.getX(i)*reps,u.getY(i)*v);return this.put(m,g,x,y,z,o.rx,o.ry,o.rz)}
   ball(m,r,x,y,z,sy=1,o={}){const g=new T.SphereGeometry(r,o.n||14,o.n2||9);g.scale(o.sx||1,sy,o.sz||1);const u=g.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,u.getX(i)*Math.ceil(r*5),u.getY(i)*Math.ceil(r*3));return this.put(m,g,x,y,z)}
   ring(m,R,r,x,y,z,o={}){const g=new T.TorusGeometry(R,r,o.k||6,o.n||18,o.arc||TAU),u=g.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,u.getX(i)*Math.ceil(R*6),u.getY(i));return this.put(m,g,x,y,z,o.rx,o.ry,o.rz)}
-  plane(m,w,h,x,y,z,o={}){const g=new T.PlaneGeometry(w,h),s=MAT[m].userData.s,u=g.attributes.uv;if(o.tile)for(let i=0;i<4;i++)u.setXY(i,u.getX(i)*w/s[0],u.getY(i)*h/s[1]);return this.put(m,g,x,y,z,o.rx,o.ry,o.rz)}
+  plane(m,w,h,x,y,z,o={}){const g=new T.PlaneGeometry(w,h).translate(0,0,hair()),s=MAT[m].userData.s,u=g.attributes.uv;if(o.tile)for(let i=0;i<4;i++)u.setXY(i,u.getX(i)*w/s[0],u.getY(i)*h/s[1]);return this.put(m,g,x,y,z,o.rx,o.ry,o.rz)}
   bar(m,a,b,w,h){const dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],l=Math.hypot(dx,dz);return this.box(m,w,h,Math.hypot(l,dy)+w*.4,(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2,{r:true,ry:Math.atan2(dx,dz),rx:0,...(dy?{rx:-Math.atan2(dy,l)}:{})})}
   // a wall that follows an outline; `flare` moves its foot outward, `inner` faces it inward
   ribbon(m,pts,y0,y1,{inset=0,flare=0,inner=false}={}){const P=[],U=[],N=[],s=MAT[m].userData.s;let u=0;
@@ -468,7 +470,7 @@ const ISLE_GLOWS=[],BEAM={},CHEST={};let signBoard,TOWER;
 
   // gangplank and jetty
   k.bar('deck',[5.7,-.02,9.4],[12.3,JY-.06,9.4],1.6,.14);for(let i=1;i<10;i++){const t=i/10;k.box('dark',.1,.07,1.5,lerp(5.7,12.3,t),lerp(0,JY,t)+.07,9.4)}
-  k.box('drift',10.6,.18,1.9,17,JY-.09,9.45).bar('drift',[22.25,JY-.07,9.45],[24.25,RAMP-.07,9.45],1.9,.14).box('drift',2.7,.18,5.8,13.3,JY-.09,9.3,{r:true});for(const[x,z]of[[12.1,6.5],[14.5,6.5],[12.1,12.1],[14.5,12.1],[17,8.5],[17,10.4],[19.6,8.5],[19.6,10.4]])k.cyl('tar',.15,.18,2.6,x,JY-.6,z,{n:9}).ring('rope',.19,.05,x,JY+.35,z,{rx:Math.PI/2,n:10});
+  k.box('drift',10.6,.18,1.9,17,JY-.09,9.45).bar('drift',[22.25,JY-.07,9.45],[24.25,RAMP-.07,9.45],1.9,.14).box('drift',2.7,.18,5.8,13.3,JY-.115,9.3,{r:true});for(const[x,z]of[[12.1,6.5],[14.5,6.5],[12.1,12.1],[14.5,12.1],[17,8.5],[17,10.4],[19.6,8.5],[19.6,10.4]])k.cyl('tar',.15,.18,2.6,x,JY-.6,z,{n:9}).ring('rope',.19,.05,x,JY+.35,z,{rx:Math.PI/2,n:10});
   barrel(k,14,JY,6.9,.42);k.box('crate',.8,.8,.8,12.9,JY+.4,6.9,{fit:true,ry:.2});k.box('tar',.16,2.6,.16,14.5,JY+1.3,8.45,{r:true}).box('tar',.7,.12,.12,14.8,JY+2.5,8.45);lantern(k,15.05,JY+2.05,8.45);post(15.05,JY+2.1,9,20,10);ISLE_GLOWS.push([15.05,JY+2.05,8.7]);
   // a signpost with opinions
   k.box('tar',.17,2.5,.17,22.6,SAND+1.2,6.6,{r:true}).box('drift',1.5,.36,.1,23,SAND+2.1,6.66,{rz:.06}).box('drift',1.3,.34,.1,22.2,SAND+1.6,6.68,{rz:-.08});
@@ -531,7 +533,7 @@ const ISLE_GLOWS=[],BEAM={},CHEST={};let signBoard,TOWER;
 
   /* little things */
   k.box('tar',.16,2.3,.16,41.2,SAND+1.1,-2.8,{r:true}).box('tar',.16,2.3,.16,43.4,SAND+1.1,-2.8,{r:true}).plane('notice',2.5,1.8,42.3,SAND+1.7,-2.68).box('tar',2.7,2,.1,42.3,SAND+1.7,-2.78);
-  for(let i=0;i<9;i++){const t=(i/8-.5)*1.5;k.box('red',.3,.03,.12,47.6+t*.8,SAND+.06,1.9+t*.6,{ry:-.64}).box('red',.3,.03,.12,47.6+t*.8,SAND+.065,1.9-t*.6,{ry:.64})}k.box('tar',.1,1.1,.1,49,SAND+.5,1.4,{r:true}).box('drift',1,.42,.07,49,SAND+1.05,1.46,{rz:.07});
+  for(let i=0;i<13;i++){const t=(i/12-.5)*2.1,X=49.6+t*.8,on=z=>Math.max(landY(X,z),landY(X-.15,z),landY(X+.15,z),landY(X,z+.15),landY(X,z-.15)),a=9.5+t*.62,b=9.5-t*.62;k.box('red',.3,.2,.24,X,on(a)-.02,a,{ry:-.66}).box('red',.3,.2,.24,X,on(b)-.012,b,{ry:.66})}const sy=landY(48.2,8.9);k.box('tar',.1,1.2,.1,48.2,sy+.5,8.9,{r:true}).box('drift',1,.42,.07,48.2,sy+1.05,8.96,{rz:.07});
   // rowboat and the ferry landing
   k.box('drift',9,.18,1.7,56,JY-.14,7.6);for(const x of[53,56,59.6])for(const z of[6.85,8.35])k.cyl('tar',.13,.16,2.4,x,JY-.6,z,{n:8});k.box('tar',.14,2.3,.14,59.6,JY+1.1,6.85,{r:true});lantern(k,59.6,JY+2.4,6.85,.9);post(59.4,JY+2.4,7.4,20,9);ISLE_GLOWS.push([59.6,JY+2.35,7]);k.box('drift',1.5,.7,.09,52.2,SAND+1.5,6.7).box('tar',.13,1.6,.13,52.2,SAND+.8,6.64,{r:true});
   const boat=[];for(let a=0;a<=20;a++){const t=a/20*TAU;boat.push([-Math.cos(t)*.75*(1-.12*Math.sin(t)),Math.sin(t)*1.6])}for(const m of[{p:[57.4,-3.15,10],r:[0,1.35,0]},{p:[31.2,-2.28,8.3],r:[.04,.7,.3]}])bit(m,()=>{k.ribbon('wall',boat,-.1,.62,{flare:-.24}).ribbon('dark',boat,-.1,.62,{inset:.09,inner:true});const s=new T.ShapeGeometry(new T.Shape(boat.map(p=>new T.Vector2(p[0]*.7,-p[1]*.8))));k.put('floor',s,0,.02,0,-Math.PI/2);for(const z of[-.6,.5])k.box('deck',1.25,.08,.34,0,.42,z);for(let i=0;i<20;i+=1)k.bar('teal',[boat[i][0],.64,boat[i][1]],[boat[i+1][0],.64,boat[i+1][1]],.1,.08)});
@@ -596,7 +598,7 @@ const light=new T.Scene();light.background=C(0x0b0710);let crankWheel,falseMoon;
   k.box('tar',3.1,.12,.45,-2.7,1.75,-4.35);for(let i=0;i<3;i++)k.plane('warn',1.05,.73,-3.7+i*.98,2.2,-4.3+i*.04,{rx:-.1,rz:(i-1)*.05});
   k.plane('sorry',2,1.4,5,2.95,-4.2,{ry:-.12}).plane('port',1.4,1.4,0,5,-4.55);
   // a small bed, a big rug
-  k.box('tar',1.5,.4,2.7,-6,.28,1.6,{r:true}).box('white',1.4,.22,2.6,-6,.58,1.6).box('blue',1.5,.26,1.7,-6,.6,2.05).box('cream',1,.2,.5,-6,.76,.65);
+  k.box('tar',1.5,.5,2.7,-6,.25,1.6,{r:true}).box('white',1.4,.2,2.56,-6,.6,1.6).box('blue',1.56,.2,1.76,-6,.64,2.1).box('cream',1,.2,.5,-6,.76,.65);
   k.plane('rug',4.4,2.9,0,.015,2,{rx:-Math.PI/2}).box('rope',2,.05,.8,0,.03,4.3);barrel(k,6.8,0,3.6);k.box('crate',.9,.9,.9,-6.7,.45,4.5,{fit:true});
   k.build(light);
   const w=new Kit();w.ring('gold',.5,.09,0,0,0,{n:20});for(let i=0;i<10;i++){const a=i/10*TAU;w.box('gold',.16,.16,.12,Math.sin(a)*.62,Math.cos(a)*.62,0,{rz:-a})}for(let i=0;i<3;i++)w.box('iron',.98,.09,.08,0,0,0,{rz:i*Math.PI/3});w.cyl('iron',.12,.12,.3,0,0,.05,{rx:Math.PI/2,n:8}).cyl('deck',.07,.07,.4,.36,0,.24,{rx:Math.PI/2,n:7});
@@ -1173,7 +1175,9 @@ c+=texture2D(g1,v).rgb*.42+texture2D(g2,v).rgb*.5;c=aces(c*ex);float l=dot(c,vec
 vec2 e=(v-.5)*vec2(mix(1.,asp,.35),1.);float vg=smoothstep(.36,.95,length(e)*1.18);c=mix(c,edge*l,vg*.85);c=pow(max(c,0.),vec3(1./2.2));
 c+=(fract(sin(dot(v*991.+fract(t),vec2(12.9898,78.233)))*43758.5453)-.5)*.018;gl_FragColor=vec4(c,1.);}`,{s:{value:A.texture},b:{value:D.texture},g1:{value:B1.texture},g2:{value:B3.texture},t:U.t,ex:{value:.95},asp:{value:1},edge:{value:new T.Color(.42,.2,.24)},...du()});
 let q=Math.min(devicePixelRatio||1,2),W=0,H=0;
-function size(){W=innerWidth;H=innerHeight;R.setPixelRatio(q);R.setSize(W,H,false);const w=Math.max(2,W*q|0),h=Math.max(2,H*q|0);A.setSize(w,h);D.setSize(w>>1,h>>1);B1.setSize(w>>2,h>>2);B2.setSize(w>>2,h>>2);B3.setSize(w>>4,h>>4);B4.setSize(w>>4,h>>4);
+// a full-screen iPhone app is told it is shorter than the glass, by the height of the status bar; fill the rest
+const gapBelow=()=>{if(!navigator.standalone)return 0;const tall=innerHeight>innerWidth,h=tall?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height),w=tall?Math.min(screen.width,screen.height):Math.max(screen.width,screen.height),g=h-innerHeight;return innerWidth===w&&g>0&&g<90?g:0};
+function size(){const gap=gapBelow();document.documentElement.style.setProperty('--gap',gap+'px');W=innerWidth;H=innerHeight+gap;R.setPixelRatio(q);R.setSize(W,H,false);const w=Math.max(2,W*q|0),h=Math.max(2,H*q|0);A.setSize(w,h);D.setSize(w>>1,h>>1);B1.setSize(w>>2,h>>2);B2.setSize(w>>2,h>>2);B3.setSize(w>>4,h>>4);B4.setSize(w>>4,h>>4);
   cam.aspect=W/H;cam.fov=clamp(2*Math.atan(Math.max(Math.tan(.275),.245/cam.aspect))*180/Math.PI,30,58);cam.updateProjectionMatrix();dof.uniforms.px.value.set(1/w,1/h);dof.uniforms.rad.value=h*.0135;bright.uniforms.px.value.set(2/w,2/h);fin.uniforms.asp.value=cam.aspect}
 addEventListener('resize',()=>{resize=true});
 const go=(m,to)=>{quad.material=m;R.setRenderTarget(to);R.render(qs,qc)};
@@ -1266,8 +1270,8 @@ const slots={};for(const s in SETS)for(const k of SETS[s]){const c=pic(k);c.titl
 const MARK={bell:{x:27.05,z:4.6,y:SAND+1.8},bird:{x:24.6,z:-5.2,y:SAND+1.9},grin:{x:45.6,z:5.7,y:SAND+.9}};for(const k in MARK){const m=MARK[k];m.g=glow(deck,m.x,m.y,m.z+.3,3,0x80ffd8,.55);m.g.visible=false}
 const box=(x,z,w,d)=>[x-w/2,x+w/2,z-d/2,z+d/2];
 const WALL={deck:[box(0,1,1.3,1.2),box(0,5,3.1,2.4),box(5.5,.9,2.2,1),box(5.5,3.7,2.2,1),box(5.5,6.5,2.2,1),box(-5.5,3.7,2.2,1),box(-5.5,6.5,2.2,1),box(-5.6,.7,1.7,2.2),box(3.55,-5.2,1.1,1.1),box(-3.6,-5.2,1.1,1.1),box(0,9.6,1.6,1),box(3.1,2.4,.4,.4),box(-3.2,2.6,.4,.4),box(-2.6,8.6,1,.8),box(3.2,9.6,1,.8),box(-1.9,-1.5,1,.7),box(-2.1,2.4,.8,.4),box(0,-8.6,1.3,.7),box(2.3,-8.3,.9,.7),box(-2.4,-8.4,.7,.6),box(-3,-8.8,.8,.4),box(0,-11.2,.8,.8)],
- land:[box(29.4,.5,2.4,1.1),box(39.6,3.8,1.7,1.3),box(37.7,3.9,.7,1.5),box(41.4,4.3,.7,1.5),box(39.7,2.3,1.5,.6),box(36,-11.4,9.2,4.6),box(31.3,-8.9,1.8,1.4),box(40.8,-9.1,1.8,1.4),box(38.6,-7.1,.4,.4),box(31.4,-6.5,2.5,1),box(51.6,-10.2,11,4.6),box(CHEST.x,CHEST.z,1.6,1),box(48.8,-7,.4,.4),box(21.4,-12.4,3.4,3.6),box(26.2,4.4,.5,.4),box(27.05,4.4,.9,.5),box(24.6,-5.6,1.1,.9),box(45.6,5.1,2,1.4),box(42.3,-2.8,2.7,.4),box(22.6,6.6,.5,.4),box(49,1.4,.5,.4),box(52.2,6.7,.5,.4),box(31.2,8.3,1.9,2.4),box(29.5,-2.4,3,.5),...[[28.2,-9.6],[44,-8],[27.6,-1.4],[31.6,-3.4],[33,7.2],[43.4,9],[47,-4.4],[53.6,2],[22.6,2.4],[56.2,-6],[25.2,-13.6]].map(p=>box(p[0],p[1],.5,.4)),box(14,6.9,.9,.7),box(12.9,6.9,.9,.8),box(14.5,8.45,.3,.3)],
- cave:[...POOLS.map(p=>box(p.x,p.z,p.r*1.9,p.r*1.5)),box(5.6,-2.7,1,1),box(6.5,-3,1,1),box(-6.4,.3,1.2,.9),box(-5.5,-2.2,1.2,1),box(-6.1,-3.4,1.6,1),box(6.5,2.9,1,.9),box(6.6,-.3,.8,1.4),box(3.1,-3.6,1.2,.7),box(-.6,-3.8,.9,.6)],
+ land:[box(29.4,.5,2.4,1.1),box(39.6,3.8,1.7,1.3),box(37.7,3.9,.7,1.5),box(41.4,4.3,.7,1.5),box(39.7,2.3,1.5,.6),box(36,-11.4,9.2,4.6),box(31.3,-8.9,1.8,1.4),box(40.8,-9.1,1.8,1.4),box(38.6,-7.1,.4,.4),box(31.4,-6.5,2.5,1),box(51.6,-10.2,11,4.6),box(CHEST.x,CHEST.z,1.6,1),box(48.8,-7,.4,.4),box(21.4,-12.4,3.4,3.6),box(26.2,4.4,.5,.4),box(27.05,4.4,.9,.5),box(24.6,-5.6,1.1,.9),box(45.6,5.1,2,1.4),box(42.3,-2.8,2.7,.4),box(22.6,6.6,.5,.4),box(48.2,8.9,.5,.4),box(52.2,6.7,.5,.4),box(31.2,8.3,1.9,2.4),box(29.5,-2.4,3,.5),...[[28.2,-9.6],[44,-8],[27.6,-1.4],[31.6,-3.4],[33,7.2],[43.4,9],[47,-4.4],[53.6,2],[22.6,2.4],[56.2,-6],[25.2,-13.6]].map(p=>box(p[0],p[1],.5,.4)),box(14,6.9,.9,.7),box(12.9,6.9,.9,.8),box(14.5,8.45,.3,.3)],
+ cave:[box(-2.7,-3.7,2.1,.7),...POOLS.map(p=>box(p.x,p.z,p.r*1.9,p.r*1.5)),box(5.6,-2.7,1,1),box(6.5,-3,1,1),box(-6.4,.3,1.2,.9),box(-5.5,-2.2,1.2,1),box(-6.1,-3.4,1.6,1),box(6.5,2.9,1,.9),box(6.6,-.3,.8,1.4),box(3.1,-3.6,1.2,.7),box(-.6,-3.8,.9,.6)],
  light:[box(0,-2.7,2,1.7),box(-5.3,-2.5,2.4,2.3),box(4.7,-1.9,2.7,1.2),box(3.5,-.9,.5,.4),box(-6,1.6,1.5,2.7),box(5.95,-.6,.6,.5),box(6.4,-1,.5,.4),box(6.3,.5,.5,.4),box(6.8,3.6,.9,.9),box(-6.7,4.5,1,1),box(2.5,-1.5,.6,.35),box(3,-3.6,.6,.4)],
  gallery:[box(3.75,-.7,2.5,2.4),box(-3.3,1.9,1.8,1.3),box(.2,-3,.9,.9),box(-2.8,-1.8,1.1,1),box(-3.75,-1.35,.7,.7)],duel:[],
  tavern:[box(-4.4,-2.3,5.7,1),box(-1.6,-3.3,1,2.1),box(5.4,-3.9,3.4,1.9),box(-4.4,1.9,1.9,1.5),box(5,2.3,1.9,1.5),box(2,-.8,3.6,1.1),box(-5.7,2,.6,.5),box(-3.2,2.5,.6,.5),box(-4.4,.6,.6,.5),box(6.2,2.7,.6,.5),box(3.9,3,.6,.5),box(-4.8,-1.2,3.9,.5)],
@@ -1316,7 +1320,7 @@ const HOT={deck:[
  {x:51.6,z:-7.2,r:1.25,a:'Enter',n:'The cave',f:()=>travel('cave',0,3.7,'up')},
  crabSpot,
  {x:42.3,z:-2,r:1.2,a:'Read',n:'Notice board',f:()=>talk(L(ME,'"WANTED: whoever keeps putting tea leaves in the cannons." They have posted it HERE as well?','"LOST: one shoe, left. FOUND: one shoe, left, not that one."'))},
- {x:48,z:2.9,r:1.3,a:'Look',n:'A large red X',f:()=>talk(L(ME,'An X! X marks the spot!','The little sign says "Not here." I respect the honesty. I do not enjoy it.'))},
+ {x:49.6,z:9.5,r:1.3,a:'Look',n:'A large red X',f:()=>talk(L(ME,'An X! X marks the spot!','The little sign says "Not here." I respect the honesty. I do not enjoy it.'))},
  {x:29.5,z:-1.5,r:1.3,a:'Look',n:'Hammock',f:()=>talk(L(ME,'A hammock between two palms. I could rest my eyes. Loudly. ...No! Adventure first.'))},
  {x:31.2,z:9.6,r:1.3,a:'Look',n:'Beached rowboat',f:()=>talk(L(ME,'The Tempest\'s smallest boat. She is called "Drizzle". She tries very hard.'))},
  {x:58,z:7.7,r:1.5,a:'Look',n:'Ferry landing',f:()=>talk(L(ME,'The ferry to Griffinwood Village. A card says: "Back soon. Keep your eyes off that lighthouse. Barnaby."'))},
@@ -1802,7 +1806,7 @@ function roomsStep(dt,t){if(S.room==='tower'){TICK.bong=Math.max(0,(TICK.bong||0
 const far=()=>{const w=[[S.eelDone,'Brinehaven Isle has a song that needs an ending'],[S.booDone,'Something is apologising on Mournwhistle Cay'],[S.sockDone,'Someone on Griffinwood Quay has lost her socks'],[S.sky,'It is raining indoors at Griffinwood Academy'],[S.tue,'The Duchess lives in Velmarrow, and so does the answer to Tuesday']].find(a=>!a[0]);return w?w[1]+'. Take the helm!':'Every island is sorted out. Wander as you like.'};
 
 /* ============ Start: test hook, then restore or begin ============ */
-window.__g={busy:()=>busy,near:()=>near,sea:()=>typeof SAIL!=="undefined"&&SAIL,R,SPOONS,CUPS,spoonY,spoonM,setTown:()=>{setTown();setVelm()},DU,startDuel,shoot,duchess,scope:()=>scope,view,apply,saves:()=>SAVES,cine:()=>cine,T,deck,hotY:h=>h.x>11?landYorJ(h):0,free,ground,landY,WALL,cur,S,pos,hero,cam,travel,HOT,snapCam,setM:m=>{mood=S.mood=m;setMood(1)},line:()=>line,next,act,q:()=>q,info:()=>R.info};
+window.__g={SC,MAT,busy:()=>busy,near:()=>near,sea:()=>typeof SAIL!=="undefined"&&SAIL,R,SPOONS,CUPS,spoonY,spoonM,setTown:()=>{setTown();setVelm()},DU,startDuel,shoot,duchess,scope:()=>scope,view,apply,saves:()=>SAVES,cine:()=>cine,T,deck,hotY:h=>h.x>11?landYorJ(h):0,free,ground,landY,WALL,cur,S,pos,hero,cam,travel,HOT,snapCam,setM:m=>{mood=S.mood=m;setMood(1)},line:()=>line,next,act,q:()=>q,info:()=>R.info};
 if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data);
 </script>
 <script>
